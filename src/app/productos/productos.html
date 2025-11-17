@@ -1,0 +1,34 @@
+<h2>Lista de Productos</h2>
+<button (click)="cargarProductos()">Cargar Productos</button>
+
+<table *ngIf="productos.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Título</th>
+      <th>Precio</th>
+      <th>Descripción</th>
+      <th>Categoria</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of productos">
+      <td>{{ p.id }}</td>
+      <td>{{ p.title }}</td>
+      <td>{{ p.price }} USD</td>
+      <td>{{ p.description }}</td>
+      <td>{{ p.category }}</td>
+      <td>
+        <button (click)="borrarProducto(p.id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Crear Producto</h3>
+<input [(ngModel)]="nuevoProducto.title" placeholder="Título">
+<input [(ngModel)]="nuevoProducto.price" type="number" placeholder="Precio">
+<input [(ngModel)]="nuevoProducto.description" placeholder="Descripción">
+<input [(ngModel)]="nuevoProducto.category" placeholder="Categoría">
+<button (click)="crearProducto()">Crear</button>
